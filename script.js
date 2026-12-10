@@ -21,6 +21,7 @@ function buildPayload(form) {
     page_url: window.location.href,
     form_location: form.dataset.formLocation || "unknown",
     contact_timeframe: String(formData.get("contact_timeframe") || "").trim(),
+    turnstile_token: String(formData.get("cf-turnstile-response") || ""),
     ...getUtmParams(),
   };
 }
@@ -39,6 +40,11 @@ async function submitWaitlist(event) {
   const originalText = button.textContent;
 
   setMessage(form, "");
+  const payload = buildPayload(form);
+  if (!payload.turnstile_token) {
+    setMessage(form, "La vérification de sécurité n’est pas terminée. Patiente un instant et réessaie.", true);
+    return;
+  }
   button.disabled = true;
   button.textContent = "Inscription en cours...";
 
@@ -48,7 +54,7 @@ async function submitWaitlist(event) {
       headers: {
         "Content-Type": "application/json",
       },
-      body: JSON.stringify(buildPayload(form)),
+      body: JSON.stringify(payload),
     });
 
     if (!response.ok) {
@@ -65,6 +71,7 @@ async function submitWaitlist(event) {
     setMessage(form, `Merci. Ton inscription sur la liste d’attente ${form.dataset.waitlistName || "Love Blueprint"} est confirmée.`);
   } catch (error) {
     console.error(error);
+    if (window.turnstile) window.turnstile.reset(form.querySelector(".cf-turnstile"));
     button.disabled = false;
     button.textContent = originalText;
     setMessage(form, "Quelque chose a coincé. Réessaie dans un instant ou écris-moi directement.", true);
