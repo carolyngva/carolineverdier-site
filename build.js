@@ -7,6 +7,8 @@ const dist = path.join(root, "dist");
 const files = [
   "index.html",
   "love-blueprint.html",
+  "accompagnement-individuel.html",
+  "accompagnement.css",
   "happy-together.html",
   "happy-together.css",
   "happy-together.js",

@@ -1,6 +1,8 @@
 const PUBLIC_FILES = new Set([
   "/index.html",
   "/love-blueprint.html",
+  "/accompagnement-individuel.html",
+  "/accompagnement.css",
   "/happy-together.html",
   "/happy-together.css",
   "/happy-together.js",
@@ -36,6 +38,11 @@ export default {
 
     if (url.pathname === "/love-blueprint") {
       url.pathname = "/love-blueprint.html";
+      return env.ASSETS.fetch(new Request(url, request));
+    }
+
+    if (url.pathname === "/accompagnement-individuel" || url.pathname === "/accompagnement-individuel/") {
+      url.pathname = "/accompagnement-individuel.html";
       return env.ASSETS.fetch(new Request(url, request));
     }
 

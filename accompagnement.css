@@ -1,0 +1,193 @@
+.coaching-page {
+  font-size: clamp(21px, 2vw, 25px);
+}
+
+.coaching-header {
+  padding: 20px clamp(20px, 5vw, 72px);
+  background: var(--black);
+  border-bottom: 1px solid var(--line-dark);
+}
+
+.coaching-header .nav {
+  max-width: 1280px;
+  margin-inline: auto;
+}
+
+.coaching-header .nav-link {
+  text-align: right;
+}
+
+.coaching-shell {
+  width: min(100%, 1280px);
+  margin-inline: auto;
+  padding: clamp(56px, 8vw, 116px) clamp(20px, 5vw, 72px);
+}
+
+.coaching-hero,
+.coaching-columns {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: clamp(24px, 6vw, 86px);
+  align-items: start;
+}
+
+.coaching-hero {
+  grid-template-columns: minmax(0, 1.3fr) minmax(0, 0.9fr);
+  align-items: center;
+}
+
+.coaching-page h1,
+.coaching-page h2 {
+  margin-bottom: 24px;
+  line-height: 1.04;
+}
+
+.coaching-page h1 em,
+.coaching-page h2 em {
+  display: block;
+  color: var(--gold);
+  font-family: var(--title);
+  font-size: 1.2em;
+  font-weight: 500;
+  letter-spacing: -0.035em;
+  text-transform: none;
+}
+
+.coaching-paper h1 em,
+.coaching-paper h2 em,
+.coaching-paper .eyebrow {
+  color: var(--red);
+}
+
+.coaching-page .button {
+  width: auto;
+  max-width: 100%;
+  font: 600 0.875rem/1.3 var(--text);
+  text-align: center;
+}
+
+.coaching-page :is(a, summary):focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 5px;
+}
+
+.coaching-page .coaching-meta {
+  margin: 15px 0 0;
+  color: var(--grey-soft);
+  font: 400 0.85rem/1.5 var(--text);
+}
+
+.coaching-portrait {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: var(--radius-soft);
+}
+
+.coaching-paper {
+  color: var(--black);
+  background:
+    linear-gradient(rgba(246, 240, 234, 0.82), rgba(246, 240, 234, 0.82)),
+    url("/assets/ombre-texture (1).jpg") center / cover no-repeat,
+    var(--paper);
+}
+
+.coaching-list {
+  margin: 0 0 24px;
+  padding-inline-start: 1em;
+}
+
+.coaching-list li + li {
+  margin-top: 10px;
+}
+
+.coaching-list li::marker {
+  color: var(--red);
+}
+
+.coaching-intro {
+  max-width: 38ch;
+}
+
+.coaching-topics {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(24px, 4vw, 48px);
+  margin-top: 42px;
+}
+
+.coaching-topics article {
+  border-top: 1px solid var(--line-dark);
+  padding-top: 24px;
+}
+
+.coaching-card {
+  padding: clamp(24px, 4vw, 48px);
+  border: 1px solid var(--line-light);
+  border-radius: var(--radius-card);
+  background: var(--warm-white);
+  box-shadow: var(--shadow-soft);
+}
+
+.coaching-price {
+  margin-bottom: 8px;
+  color: var(--red);
+  font: 500 clamp(28px, 4vw, 46px)/1.1 var(--text);
+}
+
+.coaching-faq details {
+  border-top: 1px solid var(--line-light);
+  padding: 15px 0;
+}
+
+.coaching-faq details:last-child {
+  border-bottom: 1px solid var(--line-light);
+}
+
+.coaching-faq summary {
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.coaching-faq details p {
+  margin: 12px 0 0;
+}
+
+.coaching-disclaimer {
+  max-width: 960px;
+  padding-block: clamp(28px, 4vw, 48px);
+  font-size: clamp(19px, 2vw, 22px);
+}
+
+.coaching-centered {
+  text-align: center;
+}
+
+.coaching-centered p {
+  max-width: 44ch;
+  margin-inline: auto;
+}
+
+.coaching-centered .coaching-meta {
+  margin-inline: auto;
+}
+
+@media (max-width: 760px) {
+  .coaching-hero,
+  .coaching-columns,
+  .coaching-topics {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .coaching-portrait {
+    max-height: 480px;
+    object-fit: cover;
+    object-position: center 32%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .coaching-page .button {
+    transition: none;
+  }
+}
