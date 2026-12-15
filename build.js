@@ -9,6 +9,8 @@ const files = [
   "love-blueprint.html",
   "accompagnement-individuel.html",
   "accompagnement.css",
+  "liens.html",
+  "liens.css",
   "happy-together.html",
   "happy-together.css",
   "happy-together.js",

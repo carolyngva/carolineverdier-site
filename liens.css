@@ -1,0 +1,118 @@
+.links-page {
+  min-height: 100vh;
+  padding: clamp(24px, 5vw, 56px) 16px 28px;
+  color: var(--black);
+  background:
+    linear-gradient(rgba(246, 240, 234, 0.76), rgba(246, 240, 234, 0.9)),
+    url("/assets/ombre-texture (1).jpg") center / cover no-repeat,
+    var(--paper);
+}
+
+.links-shell,
+.links-footer {
+  max-width: 490px;
+  margin-inline: auto;
+}
+
+.links-profile {
+  margin-bottom: 24px;
+  text-align: center;
+}
+
+.links-profile img {
+  display: block;
+  width: 100px;
+  height: 100px;
+  margin: 0 auto 12px;
+  border: 2px solid var(--warm-white);
+  border-radius: 50%;
+  object-fit: cover;
+  object-position: center 28%;
+  box-shadow: 0 0 0 1px var(--gold);
+}
+
+.links-profile h1 {
+  margin-bottom: 6px;
+  font: 600 clamp(38px, 7vw, 54px)/1 var(--title);
+  letter-spacing: -0.035em;
+  text-transform: none;
+}
+
+.links-profile p {
+  margin: 0;
+  color: var(--red);
+  font: 600 0.76rem/1.4 var(--text);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.links-list {
+  display: grid;
+  gap: 9px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.links-card {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 12px;
+  min-height: 64px;
+  padding: 11px 16px;
+  border: 1px solid var(--line-light);
+  border-radius: var(--radius-soft);
+  background: var(--warm-white);
+  text-decoration: none;
+  font: 500 0.93rem/1.35 var(--text);
+}
+
+.links-card strong {
+  font-weight: 600;
+}
+
+.links-card small {
+  display: block;
+  margin-top: 3px;
+  color: #4d4240;
+  font-size: 0.79rem;
+  font-weight: 400;
+}
+
+.links-card > [aria-hidden] {
+  color: var(--red);
+}
+
+.links-card:hover {
+  border-color: var(--red);
+}
+
+.links-primary,
+.links-primary small,
+.links-primary > [aria-hidden] {
+  color: var(--warm-white);
+}
+
+.links-primary {
+  background: linear-gradient(135deg, var(--red), #681420);
+}
+
+.links-primary:hover {
+  background: var(--red-bright);
+}
+
+.links-page a:focus-visible {
+  outline: 2px solid var(--red);
+  outline-offset: 3px;
+}
+
+.links-footer {
+  margin-top: 24px;
+  text-align: center;
+  font: 400 0.75rem/1.6 var(--text);
+}
+
+.links-footer a {
+  text-underline-offset: 3px;
+}
