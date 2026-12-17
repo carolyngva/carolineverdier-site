@@ -11,7 +11,6 @@ const PUBLIC_FILES = new Set([
   "/team-love.html",
   "/team-love.css",
   "/team-love.js",
-  "/oracle-dunerivealautre.html",
   "/tirage.html",
   "/oracle.css",
   "/tirage.js",
@@ -31,6 +30,11 @@ export default {
     if (url.pathname === "/") {
       url.pathname = "/index.html";
       return env.ASSETS.fetch(new Request(url, request));
+    }
+
+    if (url.pathname === "/oracle-dunerivealautre.html") {
+      url.pathname = "/oracle-dunerivealautre";
+      return Response.redirect(url, 301);
     }
 
     if (["/oracle-dunerivealautre", "/oracle-dunerivealautre/", "/tirage", "/tirage/"].includes(url.pathname)) {
